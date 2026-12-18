@@ -1,6 +1,6 @@
 # Codexy
 
-Windows x64 的独立 Codex 定制发行。当前 CLI 为 `0.177.4-codexy.9`，VS Code 插件为 `0.13.0`；原生程序基于上游 `rust-v0.177.4`。
+Windows x64 的独立 Codex 定制发行。当前 CLI 为 `0.177.4-codexy.10`，VS Code 插件为 `0.13.1`；原生程序基于上游 `rust-v0.177.4`。
 
 GitHub 公开仓库：[watchmovie1966-cpu/codexy](https://github.com/watchmovie1966-cpu/codexy)。
 

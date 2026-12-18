@@ -1,6 +1,6 @@
 {
   "name": "@agentself/codexy",
-  "version": "0.177.4-codexy.9",
+  "version": "0.177.4-codexy.10",
   "description": "Windows x64 Codex CLI with in-chat provider and account switching",
   "license": "Apache-2.0",
   "bin": {

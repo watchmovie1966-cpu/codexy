@@ -1,6 +1,8 @@
 # Codexy CLI
 
-Windows x64 版 Codex CLI，支持在同一会话 ID 上热切换模型来源和官方凭证，并接续到 VS Code 的 Codexy 插件。基于官方 0.177.4 终端界面，发行版本为 `0.177.4-codexy.9`。
+Windows x64 版 Codex CLI，支持在同一会话 ID 上热切换模型来源和官方凭证，并接续到 VS Code 的 Codexy 插件。基于官方 0.177.4 终端界面，发行版本为 `0.177.4-codexy.10`。
+
+本版修复带前置配置参数的后台启动命令，例如 `codexy -c model_provider="RTOC" app-server`，被误加 `--remote` 的问题。交互式聊天继续连接本机认证后台，原会话内的渠道和账号切换能力保留。
 
 启动终端前会验证本机后台的认证 WebSocket 连接、初始化和只读请求。后台开始监听后仍未就绪时，会在有限时间内重试连接；启动失败会明确提示，不对已有会话执行恢复或修改。搭配 VS Code Codexy 0.13.0，可在 CLI 切换账号后，到插件执行 `/account` 再选相同账号应用，并通过 `/status` 核对当前会话的渠道及后端账号。
 

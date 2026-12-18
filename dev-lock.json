@@ -8,11 +8,11 @@
   },
   "runtimePackage": {
     "name": "@agentself/codexy",
-    "version": "0.177.4-codexy.9",
-    "file": "codexy-0.177.4-codexy.9.tgz",
-    "url": "https://registry.npmjs.org/@agentself/codexy/-/codexy-0.177.4-codexy.9.tgz",
-    "bytes": 159198226,
-    "sha256": "125e0446f84bbbf62080d4a7b2562680446409e8855ddf6db3e7210a744e9bd6"
+    "version": "0.177.4-codexy.10",
+    "file": "codexy-0.177.4-codexy.10.tgz",
+    "url": "https://registry.npmjs.org/@agentself/codexy/-/codexy-0.177.4-codexy.10.tgz",
+    "bytes": 159198696,
+    "sha256": "6a909cbce89d23c499f6c0aab49ba1e37f8edfdbe2159d42d6de12ef1c74afb0"
   },
   "officialUi": {
     "id": "openai.chatgpt",

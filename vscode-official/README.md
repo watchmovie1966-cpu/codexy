@@ -1,6 +1,8 @@
 # Codexy · 官方界面定制版
 
-Codexy `0.13.0` 基于 `openai.chatgpt@26.1209.41427`。独立扩展 ID 为 `codexy-local.codexy`，可从已有 Codexy 版本升级。
+Codexy `0.13.1` 基于 `openai.chatgpt@26.1209.41427`。独立扩展 ID 为 `codexy-local.codexy`，可从已有 Codexy 版本升级。
+
+0.13.1 配套 CLI `0.177.4-codexy.10`，更新公开安装说明。该 CLI 修复带前置渠道配置的 `app-server` 命令被误加交互式 `--remote` 参数的问题；本版沿用已验证的界面、同 ID 切换及账号状态修复。
 
 0.13.0 修复 CLI 已切到 B、插件仍持有 A 时，再选 B 未重载的问题。账号列表读取 Codex Accounts Manager 的账号元数据，由 Codexy 显式确认选择后调用该插件的切换命令；即使 B 已是磁盘当前账号，也会应用到当前 Codexy 后端。取消选择保留当前后端身份。账号按用户和工作区识别，不能仅凭邮箱判断。
 

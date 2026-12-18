@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 from dev_env import runtime_root
-VERSION = "0.13.0"
+VERSION = "0.13.1"
 STAGE = HERE / 'stage-0.4/extension'
 SOURCE = ROOT / '.build/vscode-26.1209.41427/upstream/extension'
 

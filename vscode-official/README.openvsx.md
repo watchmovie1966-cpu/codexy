@@ -1,6 +1,8 @@
 # Codexy
 
-Windows x64 上的 Codex 定制客户端，由 aiself 发布。`0.12.0` 的界面基于 `26.1209.41427`，连接外置 Codexy 定制后端，在同一会话 ID 上热切换官方和自定义模型来源。切换会等待当前回答结束，保留聊天界面、历史、模型、推理强度和输入草稿。
+Windows x64 上的 Codex 定制客户端，由 aiself 发布。`0.13.1` 的界面基于 `26.1209.41427`，连接外置 Codexy 定制后端，在同一会话 ID 上热切换官方和自定义模型来源。切换会等待当前回答结束，保留聊天界面、历史、模型、推理强度和输入草稿。
+
+0.13.1 配套 CLI `0.177.4-codexy.10`，修复 CLI 以带前置渠道配置的命令启动 `app-server` 时出现的 `--remote … only supported for interactive TUI commands` 报错。沿用 0.13.0 的账号切换和 `/status` 修复，界面功能保持一致。
 
 0.11.0 支持在资源管理器中按项目目录管理会话，聊天记录可在编辑区或底部面板打开。匹配的 CLI 可以通过 `/vscode` 将原会话交给插件继续，保留会话 ID、历史和目录；交接会等待 CLI 当前回答结束。
 
@@ -11,15 +13,15 @@ Windows x64 上的 Codex 定制客户端，由 aiself 发布。`0.12.0` 的界�
 此扩展包提供界面和连接适配，需要 Codexy 定制运行时和 Python 3.11 或以上版本。先安装并启动一次匹配的 CLI：
 
 ```powershell
-npm install -g @agentself/codexy@0.177.4-codexy.7
+npm install -g @agentself/codexy@0.177.4-codexy.10
 codexy --version
 ```
 
-首次启动会准备运行时，默认目录为 `%LOCALAPPDATA%\Codexy\runtime\0.177.4-codexy.7`，也可由 `CODEXY_RUNTIME_CACHE` 指定。本版本使用这套带热切换和内置 OpenAI 请求头配置能力的后端 `0.177.4`；插件本身不包含这些可执行程序。
+首次启动会准备运行时，默认目录为 `%LOCALAPPDATA%\Codexy\runtime\0.177.4-codexy.10`，也可由 `CODEXY_RUNTIME_CACHE` 指定。本版本使用这套带热切换和内置 OpenAI 请求头配置能力的后端 `0.177.4`；插件本身不包含这些可执行程序。
 
 在用户设置中填写本机实际的绝对路径，`backendPath` 和 `cliExecutable` 分别指向上述运行时 `bin` 目录中的 `codex-app-server.exe` 和 `codex.exe`。设置值需要使用展开后的完整路径。
 
-从旧版本升级时，也需要把这两项路径更新到 `0.177.4-codexy.7` 的缓存目录；安装新插件不会自动替换你已明确配置的旧后端路径。
+从旧版本升级时，也需要把这两项路径更新到 `0.177.4-codexy.10` 的缓存目录；安装新插件不会自动替换你已明确配置的旧后端路径。
 
 为适配 Open VSX 的包大小限制，完整界面资源以无损压缩包提供。首次启动使用配置的 Python 在扩展目录准备资源，VS Code 会显示进度；完成后后续启动直接使用已准备的界面。界面文件保持完整，首次准备期间请等待进度结束。
 
