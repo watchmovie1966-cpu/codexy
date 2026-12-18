@@ -5,10 +5,10 @@ const { spawn } = require('node:child_process');
 const { createHash, randomBytes } = require('node:crypto');
 const { once } = require('node:events');
 const { openaiOverrides } = require('./config.cjs');
+const { isManagementCommand } = require('./launch-args.cjs');
 
 let frontendPath, backendPath, hotSwitch;
 const tokenEnvironment = 'CODEXY_LOCAL_RPC_TOKEN';
-const management = new Set(['login', 'logout', 'mcp', 'features', 'completion', 'app-server', 'debug', 'cloud', 'update']);
 
 async function runFrontend(args, env) {
   const child = spawn(frontendPath, args, { env, stdio: 'inherit' });
@@ -78,7 +78,7 @@ async function main(args) {
     throw new Error('Codexy manages its private backend. Omit --remote and --no-daemon.');
   }
   process.on('SIGINT', () => {});
-  if (args.some(arg => ['--help', '-h', '--version', '-V'].includes(arg)) || management.has(args[0])) {
+  if (args.some(arg => ['--help', '-h', '--version', '-V'].includes(arg)) || isManagementCommand(args)) {
     return runFrontend(args, process.env);
   }
   require('./terminal-paste.cjs').startupHint();

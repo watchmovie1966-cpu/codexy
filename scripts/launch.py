@@ -18,6 +18,7 @@ import sys
 import threading
 import time
 from codexy_config import openai_overrides
+from launch_args import is_management_command
 
 ROOT = Path(__file__).resolve().parents[1]
 active_runtime = ROOT / "active-runtime.json"
@@ -128,8 +129,7 @@ def main(arguments: list[str]) -> int:
            arg.startswith(("--remote=", "--remote-auth-token-env=")) for arg in arguments):
         raise RuntimeError("The launcher manages the local backend; omit --remote and --no-daemon.")
     # These commands do not resume a thread and use the unmodified official CLI.
-    management = {"login", "logout", "mcp", "features", "completion", "app-server", "debug", "cloud", "update"}
-    if any(arg in ("--help", "-h", "--version", "-V") for arg in arguments) or (arguments and arguments[0] in management):
+    if any(arg in ("--help", "-h", "--version", "-V") for arg in arguments) or is_management_command(arguments):
         return subprocess.call([str(FRONTEND), *arguments])
     env = os.environ.copy()
     # The native Codexy TUI and npm launcher share one explicit command controller.
