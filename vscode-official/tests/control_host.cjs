@@ -106,6 +106,9 @@ exports.run = async () => {
     .replace('[features]\n', '[features]\nenable_request_compression=false\n');
   f.config = `chatgpt_base_url='http://127.0.0.1:${f.a.port}/backend-api'\nopenai_base_url='http://127.0.0.1:${f.a.port}/v1'\nmodel_catalog_json=${JSON.stringify(path.join(project, 'codex-0.177.4/codex-rs/models-manager/models.json'))}\n` + f.config;
   f.config += `\n[model_providers.openai-compat]\nname='OpenAI'\nbase_url='http://127.0.0.1:${f.a.port}/v1'\nwire_api='responses'\nrequires_openai_auth=true\nsupports_websockets=false\n`;
+  // The fixture lives under the checkout's Git root. Predeclare that trust so
+  // VS Code startup does not append an unrelated trust entry during this test.
+  f.config += `\n[projects.${JSON.stringify(project)}]\ntrust_level='trusted'\n`;
   process.env.CODEX_REFRESH_TOKEN_URL_OVERRIDE = `http://127.0.0.1:${f.a.port}/oauth/token`;
   fs.writeFileSync(path.join(f.home, 'config.toml'), f.config);
   writeAuth(f.home, 'a');
