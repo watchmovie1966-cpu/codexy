@@ -1,0 +1,44 @@
+{
+  "name": "codexy",
+  "displayName": "Codexy",
+  "description": "独立 Codexy 侧栏：使用定制后端，在同一会话中切换官方与中转。",
+  "publisher": "codexy-local",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.96.0" },
+  "categories": ["AI", "Other"],
+  "main": "./src/extension.js",
+  "activationEvents": ["onView:codexy.chat"],
+  "extensionKind": ["workspace"],
+  "capabilities": { "untrustedWorkspaces": { "supported": false }, "virtualWorkspaces": false },
+  "contributes": {
+    "viewsContainers": { "activitybar": [{ "id": "codexy", "title": "Codexy", "icon": "media/codexy.svg" }] },
+    "views": { "codexy": [{ "id": "codexy.chat", "name": "Codexy", "type": "webview" }] },
+    "commands": [
+      { "command": "codexy.open", "title": "打开侧栏", "category": "Codexy" },
+      { "command": "codexy.newChat", "title": "新建会话", "category": "Codexy", "icon": "$(add)" },
+      { "command": "codexy.resume", "title": "恢复会话", "category": "Codexy", "icon": "$(history)" },
+      { "command": "codexy.switchProvider", "title": "切换 Provider", "category": "Codexy" },
+      { "command": "codexy.stop", "title": "停止当前回答", "category": "Codexy" },
+      { "command": "codexy.restart", "title": "重新连接后端", "category": "Codexy" },
+      { "command": "codexy.addSelection", "title": "添加选中代码到对话", "category": "Codexy" },
+      { "command": "codexy.login", "title": "登录官方账号", "category": "Codexy" },
+      { "command": "codexy.openConfig", "title": "打开共享 Codex 配置", "category": "Codexy" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "codexy.newChat", "when": "view == codexy.chat", "group": "navigation@1" },
+        { "command": "codexy.resume", "when": "view == codexy.chat", "group": "navigation@2" }
+      ],
+      "editor/context": [{ "command": "codexy.addSelection", "when": "editorHasSelection", "group": "codexy" }]
+    },
+    "configuration": {
+      "title": "Codexy",
+      "properties": {
+        "codexy.backendPath": { "type": "string", "default": "", "scope": "machine", "description": "定制 codex-app-server.exe 的绝对路径；留空使用本地安装清单。" },
+        "codexy.pythonPath": { "type": "string", "default": "", "scope": "machine", "description": "Python 3.11+ 的路径；留空使用本地安装清单。" },
+        "codexy.codexHome": { "type": "string", "default": "", "scope": "machine", "description": "可选的独立 CODEX_HOME；留空共享原版 Codex 配置、认证和会话。" },
+        "codexy.historyLimit": { "type": "number", "default": 50, "minimum": 10, "maximum": 100, "description": "会话列表每页显示数量。" }
+      }
+    }
+  }
+}

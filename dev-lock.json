@@ -1,0 +1,25 @@
+{
+  "platform": "win32-x64",
+  "rustToolchain": "1.99.1",
+  "upstream": {
+    "repository": "https://github.com/openai/codex.git",
+    "tag": "rust-v0.177.4",
+    "commit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e"
+  },
+  "runtimePackage": {
+    "name": "@agentself/codexy",
+    "version": "0.177.4-codexy.9",
+    "file": "codexy-0.177.4-codexy.9.tgz",
+    "url": "https://registry.npmjs.org/@agentself/codexy/-/codexy-0.177.4-codexy.9.tgz",
+    "bytes": 159198226,
+    "sha256": "125e0446f84bbbf62080d4a7b2562680446409e8855ddf6db3e7210a744e9bd6"
+  },
+  "officialUi": {
+    "id": "openai.chatgpt",
+    "version": "26.1209.41427",
+    "file": "openai.chatgpt-26.1209.41427-win32-x64.vsix",
+    "url": "https://openvsx.eclipsecontent.org/openai/chatgpt/win32-x64/26.1209.41427/openai.chatgpt-26.1209.41427@win32-x64.vsix",
+    "bytes": 464912582,
+    "sha256": "b4c0783d28434633fdf59a9686e6b1b0a1a225dc64d8de74a1a917635732724e"
+  }
+}

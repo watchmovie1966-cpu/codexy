@@ -1,0 +1,11 @@
+# Official ChatGPT credentials and endpoint, with an explicitly tested request version.
+# Keep model_catalog_json configured separately for model instructions and capabilities.
+[model_providers.openai-compat]
+name = "OpenAI"
+wire_api = "responses"
+requires_openai_auth = true
+supports_websockets = true
+supports_standalone_web_search = true
+
+[model_providers.openai-compat.http_headers]
+version = "0.177.4"

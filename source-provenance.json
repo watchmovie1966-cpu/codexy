@@ -1,0 +1,7 @@
+{
+  "release": "rust-v0.174.0",
+  "archive_sha256": "e0348cac37dcd3bf0edb6802c24516f79121e80f0fc65f9ca2fba3fc3b5d5e53",
+  "pax_headers": {
+    "comment": "2d42293d1d32079068f1e4ed8aa70fdbf146ec01"
+  }
+}

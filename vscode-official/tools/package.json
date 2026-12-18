@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "acorn": "^8.15.0",
+    "acorn-walk": "^8.3.4",
+    "jsonc-parser": "^3.3.1"
+  }
+}

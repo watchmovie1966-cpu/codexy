@@ -1,0 +1,6 @@
+{
+  "release": "rust-v0.177.4",
+  "upstreamCommit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+  "customCommit": "19d4f144bf90ce733d30f8daf624cf34cb5ce2d3",
+  "sourceDirectory": "codex-0.177.4"
+}

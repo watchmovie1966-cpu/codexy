@@ -1,0 +1,45 @@
+{
+  "name": "@agentself/codexy",
+  "version": "0.177.4-codexy.9",
+  "description": "Windows x64 Codex CLI with in-chat provider and account switching",
+  "license": "Apache-2.0",
+  "bin": {
+    "codexy": "bin/codexy.cjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "vendor/job-runner.exe",
+    "vendor/patch-br/",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "provenance.json"
+  ],
+  "dependencies": {
+    "@openai/codex-win32-x64": "npm:@openai/codex@0.177.4-win32-x64",
+    "jsonc-parser": "3.3.1",
+    "smol-toml": "1.9.1",
+    "ws": "8.23.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "tag": "latest"
+  },
+  "keywords": [
+    "codex",
+    "cli",
+    "codexy",
+    "model-provider"
+  ]
+}

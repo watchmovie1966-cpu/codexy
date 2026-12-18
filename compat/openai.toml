@@ -1,0 +1,4 @@
+# Configure the original built-in OpenAI provider; no compatibility provider is needed.
+# Keep model_provider = "openai" (or omit it to use the default).
+[model_providers.openai.http_headers]
+version = "0.177.4"

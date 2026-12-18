@@ -1,0 +1,11 @@
+{
+  "note": "Source snapshots flattened into the top-level Git tree; no submodules are required. Original local repository metadata was retained in the initial machine backup.",
+  "snapshotCommits": {
+    "npm-cli": "8a434680f66bad6a26fc78fc84103d6d22537b2b",
+    "vscode-official": "976f94b9db8c80e5595a9937b949aeb865c3cda7",
+    "vscode-extension": "c386e14e5b1814e1e04345ac72b185bde328a8f7",
+    "codex-0.177.4": "1e195a3a464c7c2bcd3ce5aed26ce9fbceb3307f"
+  },
+  "upstream": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+  "recordedAt": "2026-12-18T02:12:32.041573+00:00"
+}

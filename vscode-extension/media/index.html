@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{CSP}}; script-src 'nonce-{{NONCE}}'; img-src {{CSP}} data:;">
+<link rel="stylesheet" href="{{STYLE}}"><title>Codexy</title></head>
+<body>
+<header><div class="brand"><span class="mark">CY</span><div><strong>Codexy</strong><span class="subtitle">同一个会话，自由选择渠道</span></div></div><span id="status" class="status">连接中</span></header>
+<section class="settings"><label>Provider<select id="provider" aria-label="Provider"></select></label><label>模型<input id="model" aria-label="模型" placeholder="沿用 Codex 配置"></label></section>
+<div class="toolbar"><button id="historyButton" class="subtle">历史会话</button><button id="resume" class="subtle">输入 ID</button><button id="new" class="subtle">新会话</button><button id="login" class="subtle">官方登录</button></div>
+<section id="history" hidden><div class="history-heading"><strong>本地会话</strong><button id="refresh" class="subtle">刷新</button></div><div id="threadList"></div><button id="moreThreads" hidden>更多会话</button></section>
+<div id="threadInfo"><button id="copyId" class="id" title="点击复制会话 ID">尚未选择会话</button><span id="cwd"></span></div>
+<div id="error" role="alert" hidden></div>
+<main id="messages" aria-label="对话历史"><section class="welcome"><span class="welcome-mark">CY</span><h2>在项目里继续工作</h2><p>直接提问，或从历史会话继续。<br>切换 Provider 会重新连接，保留会话 ID 和历史。</p><div class="hint">代码选区可通过右键菜单添加到输入框。</div></section></main>
+<button id="older" class="subtle" hidden>加载更早的消息</button>
+<footer><textarea id="prompt" rows="3" placeholder="描述任务，Enter 发送，Shift+Enter 换行" aria-label="消息"></textarea><div class="composer-actions"><button id="selection" class="subtle" title="添加编辑器选中代码">＋ 代码选区</button><span id="activity"></span><button id="stop" class="secondary" hidden>停止</button><button id="send">发送</button></div><div id="permissions" class="footnote">使用原有 Codex 配置和认证 · 定制后端 0.174.0</div></footer>
+<script nonce="{{NONCE}}" src="{{SCRIPT}}"></script></body></html>
