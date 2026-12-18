@@ -22,7 +22,9 @@ test('CLI and VS Code parse the same provider headers into equivalent backend ov
   const env = { ...process.env, CODEX_HOME: directory };
   const node = openaiOverrides(env);
   const project = path.resolve(__dirname, '../..');
-  const python = JSON.parse(fs.readFileSync(path.join(project, 'shortcut-install.json'), 'utf8')).python;
+  const prepared = path.join(project, '.build/dev-environment.json');
+  const python = process.env.CODEXY_PROCESS_PROBE_PYTHON || process.env.PYTHON
+    || (fs.existsSync(prepared) ? JSON.parse(fs.readFileSync(prepared, 'utf8')).python : 'python');
   const output = spawnSync(python, ['-c', 'import sys,json;sys.path.insert(0,sys.argv[1]);from codexy_config import openai_overrides;print(json.dumps(openai_overrides()))', path.join(project, 'scripts')], { env, encoding: 'utf8', windowsHide: true });
   assert.equal(output.status, 0, output.stderr);
   assert.deepEqual(JSON.parse(output.stdout), node);
