@@ -2,13 +2,13 @@
 
 Windows x64 的独立 Codex 定制发行。当前 CLI 为 `0.177.4-codexy.9`，VS Code 插件为 `0.13.0`；原生程序基于上游 `rust-v0.177.4`。
 
-GitHub 私有仓库：[watchmovie1966-cpu/codexy](https://github.com/watchmovie1966-cpu/codexy)。
+GitHub 公开仓库：[watchmovie1966-cpu/codexy](https://github.com/watchmovie1966-cpu/codexy)。
 
 仓库包含 `npm-cli/`、`vscode-official/` 和 `codex-0.177.4/` 的源码，支持同一会话 ID 的渠道和账号切换、CLI 与插件之间的历史接续，以及终端粘贴修复。
 
 ## 在新机器继续开发
 
-需要 Windows x64、Git、Node.js 22+、Python 3.11+；插件调试还需 VS Code。私有仓库需要先使用有权限的 GitHub 账号登录。
+需要 Windows x64、Git、Node.js 22+、Python 3.11+；插件调试还需 VS Code。任何人都可直接克隆公开仓库，无需 GitHub 登录；运行真实模型时需自行登录或配置渠道。
 
 ```powershell
 git -c core.longpaths=true clone https://github.com/watchmovie1966-cpu/codexy.git

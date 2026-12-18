@@ -15,7 +15,7 @@
 
 ## 首次准备
 
-要求 Windows x64、Git、Node.js 22+（含 npm）、Python 3.11+；插件调试还需 VS Code。仓库为私有，需要使用有访问权限的 GitHub 账号登录。首次检出：
+要求 Windows x64、Git、Node.js 22+（含 npm）、Python 3.11+；插件调试还需 VS Code。仓库公开，克隆和准备开发环境无需 GitHub 登录或发布凭据。首次检出：
 
 ```powershell
 git -c core.longpaths=true clone https://github.com/watchmovie1966-cpu/codexy.git
